@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>会议纪要 → 待办分发</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+
+  <div id="net-bar" class="net-bar hidden">网络已断开，请求会失败。恢复后会自动重新加载。</div>
+
+  <header class="topbar">
+    <div>
+      <h1>会议纪要 → 待办分发</h1>
+      <p class="sub">把会议记录变成可分派的待办：抽取、分级、核对、推送。</p>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-new" class="btn btn-primary">录入新会议</button>
+      <button id="btn-seed" class="btn">重新灌入演示数据</button>
+      <span class="flexbreak"></span>
+      <button id="btn-history" class="btn btn-hist">回溯事件</button>
+      <button id="btn-reset" class="btn btn-ghost">清空</button>
+    </div>
+  </header>
+
+  <section id="panel-new" class="panel hidden">
+    <div class="panel-head">
+      <h2>录入新会议</h2>
+      <button id="btn-close-panel" class="btn btn-ghost btn-sm">收起</button>
+    </div>
+    <div class="form-row">
+      <label>会议标题<input id="f-title" type="text" placeholder="例：产品周会"></label>
+      <label>日期<input id="f-date" type="date"></label>
+      <label>部门<input id="f-dept" type="text" placeholder="例：产品部"></label>
+    </div>
+    <label class="block">会议记录<textarea id="f-text" rows="7" placeholder="把会议记录粘进来，每行「姓名：说的话」识别效果最好。"></textarea></label>
+    <div class="form-actions">
+      <button id="btn-preview" class="btn">先看能抽出什么</button>
+      <button id="btn-save" class="btn btn-primary">保存并入库</button>
+      <span id="panel-hint" class="hint"></span>
+    </div>
+    <div class="feishu-row">
+      <span class="feishu-label">或从飞书导入</span>
+      <input id="f-feishu" type="text" placeholder="粘贴飞书妙记链接，例如 https://xxx.feishu.cn/minutes/obcn...">
+      <button id="btn-feishu" class="btn">拉取并入库</button>
+    </div>
+    <div id="preview-box" class="preview hidden"></div>
+  </section>
+
+  <section class="stats" id="stats"></section>
+
+  <main class="layout" id="main-layout">
+    <aside class="col-left">
+      <div class="col-head">
+        <h2>会议列表</h2>
+        <span id="list-count" class="count"></span>
+      </div>
+      <ul id="meeting-list" class="meeting-list"></ul>
+    </aside>
+
+    <section class="col-mid" id="detail">
+      <div class="empty">左边选一场会议，这里显示它的待办。</div>
+    </section>
+
+    <aside class="col-pending">
+      <div class="pending-head">
+        <h2>未完成待办</h2>
+        <button id="btn-export-open" class="mini-btn" title="导出为 CSV，可用 Excel 打开">导出</button>
+        <span id="pending-total" class="count"></span>
+      </div>
+      <div class="tabs">
+        <button class="tab active" data-tab="all">按等级</button>
+        <button class="tab" data-tab="person">按组织</button>
+      </div>
+      <div id="s-banner" class="s-banner hidden"></div>
+      <div id="pending-body" class="pending-body"></div>
+    </aside>
+  </main>
+
+  <section id="history-view" class="hidden">
+    <div class="hist-header">
+      <button id="btn-back" class="btn">← 返回待办</button>
+      <div class="hist-title">
+        <h2>回溯事件</h2>
+        <p class="sub">已过截止日、还没完成的待办。这里只做查阅与复盘，不再计入待处理提醒。</p>
+      </div>
+      <span id="hist-total" class="count"></span>
+      <button id="btn-export-past" class="mini-btn" title="导出为 CSV，可用 Excel 打开">导出</button>
+    </div>
+
+    <div class="hist-tools">
+      <input id="hist-q" type="text" placeholder="搜索任务、负责人、会议、原话">
+      <div class="dsel" id="sel-year"></div>
+      <div class="dsel" id="sel-month"></div>
+      <div class="seg">
+        <button data-hdim="level" class="on">按等级</button>
+        <button data-hdim="org">按组织</button>
+      </div>
+    </div>
+
+    <div id="hist-body" class="hist-body"></div>
+  </section>
+
+</div>
+<script src="/app.js"></script>
+<script>
+window.addEventListener('error', function (e) {
+  document.title = 'JSERR: ' + e.message;
+});
+</script>
+</body>
+</html>

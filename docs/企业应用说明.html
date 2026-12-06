@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="docx-page-size" content="A4">
+<style>
+body { max-width: 17cm; margin: 0; font-family: "Microsoft YaHei", "PingFang SC", sans-serif; color: #222222; }
+p { margin: 0; font-size: 10.5pt; line-height: 1.75; margin-top: 5pt; }
+h1 { font-size: 20pt; font-weight: bold; color: #14262E; margin: 0; letter-spacing: 0.5pt; }
+.sub { font-size: 10pt; color: #4A5A61; margin-top: 4pt; }
+h2 { font-size: 13pt; font-weight: bold; color: #14262E; margin-top: 16pt; margin-bottom: 4pt; padding-bottom: 3pt; border-bottom: 1pt solid #B9C7CB; }
+h3 { font-size: 11pt; font-weight: bold; color: #0F6E56; margin-top: 11pt; margin-bottom: 3pt; }
+.lead { font-size: 10.5pt; color: #14262E; background: #F2F7F5; padding: 8pt; margin-top: 10pt; line-height: 1.7; }
+.bullet { margin-left: 0.55cm; text-indent: -0.55cm; }
+.note { font-size: 9.5pt; color: #5F5E5A; line-height: 1.65; margin-top: 5pt; }
+.tbl { font-size: 9.5pt; }
+tr { page-break-inside: avoid; }
+th { background: #F1F4F3; font-weight: bold; color: #14262E; text-align: left; padding: 4pt 5pt; border: 0.5pt solid #D3D8D6; }
+td { padding: 4pt 5pt; border: 0.5pt solid #E2E4E1; line-height: 1.55; vertical-align: top; }
+.lv { font-weight: bold; color: #14262E; }
+.src { font-size: 9pt; color: #5F5E5A; line-height: 1.6; margin-top: 4pt; text-indent: -0.5cm; margin-left: 0.5cm; }
+</style>
+</head>
+<body>
+
+<h1>会议纪要转待办分发系统</h1>
+<p class="sub">企业应用说明　｜　2026 年 12 月</p>
+
+<p class="lead">这个系统做一件事：把会议里"谁答应做什么、什么时候交"从口头承诺，变成有负责人、有截止日、可回溯原话的条目。它接在会议之后，不是录音转写工具，也不替代会议本身。</p>
+
+<h2>一、企业现在漏掉的是什么</h2>
+
+<p>多数企业不缺会议纪要，缺的是会议结论落到人和日期上这一步。开会时说的"我下周给你"，往往散落在几个人的印象里，会后没有人把它变成一条可以被追踪的记录。</p>
+
+<p>微软 2025 年发布的工作趋势指数特别报告给出了一组可核查的数据：接受调查的知识工作者日均收到 117 封邮件和 153 条 Teams 消息，平均每 2 分钟被打断一次，一天被打断 275 次；57% 的会议是没有日历邀请的临时召集；48% 的员工和 52% 的管理者认为自己的工作"混乱且碎片化"（Microsoft, "New Microsoft Study…"）。</p>
+
+<p>这组数字里对企业最有参照价值的是 57% 这个比例。临时召集的会议通常没有议程、没有记录人、也没有会后文档，而恰恰是这类会议最容易产生口头承诺。企业真正损失的往往不是开会占用的时间，而是会上做出的承诺在会后蒸发。</p>
+
+<h2>二、系统怎么运转</h2>
+
+<p>系统分四步，每一步都保留了人工介入的位置。</p>
+
+<p class="bullet">▪　第一步，录入。会议记录以文本形式录入，可以粘贴，也可以从转写稿导入。</p>
+<p class="bullet">▪　第二步，抽取。系统从文本中识别出待办事项，输出负责人、任务、截止日期，并附上这句话的原文出处。</p>
+<p class="bullet">▪　第三步，人工确认。任何一条待办都可以改负责人、改任务描述、改截止日、改等级。系统不替人做决定。</p>
+<p class="bullet">▪　第四步，推送与复盘。确认后的待办按人、按到期日推送到负责人手上，并按周统计按时完成率。</p>
+
+<p class="note">第三步是整个系统能否被企业接受的分界线。派活这件事一旦完全交给机器，错一次就会失去所有人对系统的信任。</p>
+
+<h2>三、四级分类的含义</h2>
+
+<p>系统把每条待办分成 S、A、B、C 四级。分级依据是<b>改动幅度</b>，不是紧急程度。理由是紧急与否是主观判断，不同人给出的答案会互相冲突；而改动幅度是可对照、可复核的。</p>
+
+<table class="tbl">
+<tr><th style="width:12%">等级</th><th style="width:26%">含义</th><th style="width:34%">典型事项</th><th style="width:28%">处理节奏</th></tr>
+<tr><td class="lv">S</td><td>大改动，或需持续维护的长期目标</td><td>体系与分层设计、定价方案、架构重构、季度目标</td><td>立即排期，优先占用资源</td></tr>
+<tr><td class="lv">A</td><td>需评审或验收的正式产出</td><td>方案、交互稿、压测、合同、报价、准入标准</td><td>本周内确认，进入评审排期</td></tr>
+<tr><td class="lv">B</td><td>常规执行动作</td><td>跟进、对接、整理、汇总、同步、安排</td><td>按截止日推进</td></tr>
+<tr><td class="lv">C</td><td>一次小改动，做完即结束</td><td>补充数据、修改话术、更新清单、回复消息</td><td>随手处理，不占排期</td></tr>
+</table>
+
+<p class="note">系统会自动给出初始等级，并附上判定理由。任何一条都可以被人工改写，人工改写后不会被系统的自动规则覆盖。之所以这样设计，是因为分级本身带有组织判断，不该由规则单方面决定。</p>
+
+<h2 style="page-break-before: always; margin-top: 0">四、企业能得到什么</h2>
+
+<p>下面五条收益，每条都配一个可以被管理者看见的指标。只有能被衡量的收益，才换得到预算。</p>
+
+<table class="tbl">
+<tr><th style="width:20%">收益</th><th style="width:44%">具体表现</th><th style="width:36%">可观测指标</th></tr>
+<tr><td>承诺不再丢失</td><td>会上口头答应的事，会后一定有负责人和日期</td><td>会后 48 小时内仍无负责人的条目占比</td></tr>
+<tr><td>争议可回溯</td><td>每条待办都附原文出处，出现分歧可当面对照</td><td>因"我没答应"引发的返工次数</td></tr>
+<tr><td>减少会后追认</td><td>不用在群里反复问"上次那个事谁负责"</td><td>同一议题重复开会次数</td></tr>
+<tr><td>交接成本下降</td><td>历史会议可按人、按项目检索</td><td>新人独立负责一项工作所需的时间</td></tr>
+<tr><td>管理有依据</td><td>从主观感受变成可统计的完成情况</td><td>按时完成率（仅用于改进流程）</td></tr>
+</table>
+
+<p class="note">最后一条指标必须加限制：按时完成率只能用于发现流程瓶颈，不能用于考核个人。一旦用于考核，数据会立刻失真。</p>
+
+<h2>五、在企业里怎么落地</h2>
+
+<p>推行失败通常不是技术问题，是节奏问题。建议分三个阶段，每个阶段有明确的验收目标。</p>
+
+<table class="tbl">
+<tr><th style="width:16%">阶段</th><th style="width:42%">做什么</th><th style="width:42%">验收目标</th></tr>
+<tr><td>0–30 天</td><td>选一个 8 人左右的小组，只覆盖周会；系统只展示抽取结果，不推送</td><td>拿到抽取准确率，确认系统是否理解会议内容</td></tr>
+<tr><td>30–60 天</td><td>接入企业微信或钉钉群机器人，人工确认后才推送</td><td>拿到按时完成率的基线数据</td></tr>
+<tr><td>60–90 天</td><td>扩展到 2–3 个团队，增加只读的完成率看板</td><td>能用一页数据说明效果</td></tr>
+</table>
+
+<p>三条推进原则：</p>
+<p class="bullet">▪　先展示，后推送。让团队先看到系统从他们会上抽出了什么，允许他们纠错。人对可以纠正的工具有容忍度。</p>
+<p class="bullet">▪　AI 只出草稿。派活的最后一步必须由人确认。</p>
+<p class="bullet">▪　从周会开始，不从全员开始。周会节奏固定、参与人固定、议题相对结构化，是最容易验证效果的场景。</p>
+
+<h2>六、合规边界</h2>
+
+<p>系统处理的是会议内容，其中可能包含姓名、部门、工作安排，属于个人信息。企业使用前需要明确以下边界。</p>
+
+<p>《中华人民共和国个人信息保护法》第十三条规定，处理个人信息应具备合法性基础，其中第二项包括"按照依法制定的劳动规章制度和依法签订的集体合同实施人力资源管理所必需"（"中华人民共和国个人信息保护法"）。这条为企业内部管理留出了空间，但门槛是"所必需"，且需有规章制度作为依据。同法第六条要求处理目的明确、合理、与目的直接相关，并采取对个人权益影响最小的方式；第十七条要求在處理前以显著方式告知目的与方式；第四十七条规定处理目的实现后应主动删除。第二十四条则规定，通过自动化决策作出对个人权益有重大影响的决定时，个人有权要求说明并拒绝仅由自动化决策作出（同上）。</p>
+
+<p>落到系统上，是四条具体约束：</p>
+<p class="bullet">▪　只处理员工自愿提交或已公开的会议记录，不抓取微信、企业微信、钉钉的聊天消息。</p>
+<p class="bullet">▪　录入时明确告知用途，并提供删除入口。</p>
+<p class="bullet">▪　系统结论不作为绩效依据，不做个人排名。</p>
+<p class="bullet">▪　只保存必要字段，设置保存期限，原始录音不留存。</p>
+
+<h2>七、当前版本的能力与限制</h2>
+
+<p>为了避免误判，这一节如实说明现状。</p>
+
+<p class="bullet">▪　待办抽取目前是规则实现，依靠动词表、承诺词、人员名单和时间词识别，不是语言模型。语义判断能力有限，陈述句有时会被误判为待办。</p>
+<p class="bullet">▪　推送环节是模拟的，只记录状态与日志，未接入真实的企业微信或钉钉 webhook。</p>
+<p class="bullet">▪　系统没有登录与权限控制，适合本机单人使用，不适合直接作为多人协作系统部署。</p>
+<p class="bullet">▪　数据库未加密，会议内容以明文保存在本机文件。</p>
+<p class="bullet">▪　服务端口固定，仅监听本机回环地址，未对外网开放。</p>
+
+<h2>八、建议的下一步</h2>
+
+<p>按投入产出排序，建议依次完成四件事。</p>
+
+<p class="bullet">▪　把规则抽取替换为语言模型抽取，并在输出层加结构校验与失败重试。</p>
+<p class="bullet">▪　接入真实的企业微信或钉钉群机器人，完成推送闭环。</p>
+<p class="bullet">▪　增加登录、角色与操作审计，区分提交人、确认人与接收人。</p>
+<p class="bullet">▪　设置数据保存期限与删除流程，满足最小必要与目的实现后删除的要求。</p>
+
+<h2>参考来源</h2>
+
+<p class="src">Microsoft. "New Microsoft Study Reveals the Rise of the 'Infinite Workday'." <i>Microsoft News</i>, 17 June 2025, news.microsoft.com/de-ch/2025/06/17/new-microsoft-study-reveals-the-rise-of-the-infinite-workday-40-of-employees-check-email-before-6-a-m-e-evening-meetings-up-16/.</p>
+<p class="src">"中华人民共和国个人信息保护法." <i>中国网信网</i>, 20 Aug. 2021, www.cac.gov.cn/2021-08/20/c_1631050028355286.htm.</p>
+<p class="src">"专家解读｜个人信息保护法：为数字社会治理与数字经济发展构建基本法." <i>中国网信网</i>, 25 Aug. 2021, www.cac.gov.cn/2021-08/25/c_1631491548474109.htm.</p>
+
+<p class="note">说明：本文件中引用的微软数据与法律条文均可公开核查；关于落地节奏、指标有效性、失败原因的表述属于编写者的判断，未经过企业实测验证。企业在实际推行前应先做小规模试用。</p>
+
+</body>
+</html>

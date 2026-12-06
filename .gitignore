@@ -1,0 +1,14 @@
+# 运行时数据与敏感凭证：绝对不要提交
+# data/ 里含 config.json（飞书 App Secret）、数据库、日志、进程号
+data/
+
+# 依赖
+node_modules/
+
+# 日志
+*.log
+
+# 系统垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
