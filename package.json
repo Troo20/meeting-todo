@@ -1,0 +1,14 @@
+{
+  "name": "meeting-todo",
+  "version": "1.0.0",
+  "private": true,
+  "description": "把会议纪要拆成可指派、可追踪、可确认的待办",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "license": "MIT"
+}
