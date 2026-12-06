@@ -25,14 +25,16 @@ Write-Host "克隆 Space 仓库..." -ForegroundColor Cyan
 git clone $remoteUrl $tmp
 if ($LASTEXITCODE -ne 0) { throw "克隆失败，检查用户名 / Space 名称 / Token 是否正确" }
 
-$exclude = @('.git', 'data', 'node_modules', 'deploy', '.venv-html-to-docx')
-
 Write-Host "复制项目文件..." -ForegroundColor Cyan
-Get-ChildItem -LiteralPath $src -Force |
-    Where-Object { $exclude -notcontains $_.Name } |
-    ForEach-Object {
-        Copy-Item -LiteralPath $_.FullName -Destination $tmp -Recurse -Force
+# 只推运行必需的代码：Hugging Face 的 git 拒绝普通二进制文件（截图 / PDF / DOCX），
+# 而 Space 运行也用不到它们，所以这里用白名单而不是排除法。
+$include = @('.dockerignore', 'Dockerfile', 'LICENSE', 'package.json', 'server.js', 'lib', 'public')
+foreach ($name in $include) {
+    $from = Join-Path $src $name
+    if (Test-Path -LiteralPath $from) {
+        Copy-Item -LiteralPath $from -Destination $tmp -Recurse -Force
     }
+}
 
 # Space 的首页说明必须带 YAML 元信息，用 deploy/hf/README.md 覆盖
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot 'README.md') -Destination (Join-Path $tmp 'README.md') -Force
