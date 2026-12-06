@@ -1,0 +1,8 @@
+.git
+data
+deploy
+node_modules
+*.log
+界面截图*.png
+docs
+t.log
